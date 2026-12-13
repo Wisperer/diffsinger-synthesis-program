@@ -1,0 +1,25 @@
+--- a/dsinfer/plugins/inferencedrivers/onnxdriver/Runtime/OnnxRuntime.cpp
++++ b/dsinfer/plugins/inferencedrivers/onnxdriver/Runtime/OnnxRuntime.cpp
+@@ -1,6 +1,7 @@
+ #include "OnnxRuntime.h"
+ 
+ #include <mutex>
++#include <string>
+ #include <system_error>
+ #include <utility>
+ 
+@@ -34,6 +35,14 @@
+ 
+         void ortLog(void *, OrtLoggingLevel severity, const char *, const char *,
+                     const char *codeLocation, const char *message) {
++            // Local patch: ORT emits benign warnings on every session creation with a
++            // GPU EP (shape ops pinned to CPU, verbose-logging notice, memcpy-node
++            // perf notes). The GUI surfaces WARNING records as synthesis popups, so
++            // filter these at the source.
++            if (codeLocation && (std::string(codeLocation).find("VerifyEachNodeIsAssignedToAnEp") != std::string::npos
++                                 || std::string(codeLocation).find("transformer_memcpy.cc") != std::string::npos)) {
++                return;
++            }
+             switch (severity) {
+                 case ORT_LOGGING_LEVEL_VERBOSE:
+                     g_log.srtDebug("[%1] %2", codeLocation, message);
