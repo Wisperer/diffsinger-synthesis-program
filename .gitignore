@@ -102,3 +102,8 @@ node_modules/
 
 qasc_*.cpp
 ckaec_*.cpp
+
+# local CUDA build dirs (auto-compile.sh outputs to <src>/../auto-build by default;
+# build-cuda/ and staging-cuda/ are from manual in-tree builds)
+build-cuda/
+staging-cuda/
