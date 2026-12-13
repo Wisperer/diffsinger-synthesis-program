@@ -1,0 +1,17 @@
+{
+  "name": "pffft",
+  "version-string": "1.0.0",
+  "description": "PFFFT, a pretty fast Fourier Transform (GitHub mirror; upstream Bitbucket archives are gone).",
+  "homepage": "https://github.com/cpuimage/pffft",
+  "license": null,
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
